@@ -18,8 +18,6 @@
       align-items: center;
       min-height: 100vh;
     }
-    
-    /* Main container that holds everything */
     .main-container {
       width: 100%;
       max-width: 1200px;
@@ -28,13 +26,10 @@
       padding: 10px;
       box-sizing: border-box;
     }
-    
-    /* Player container - fixed dimensions */
     .player-container {
       width: 100%;
       position: relative;
     }
-    
     .player-wrap {
       width: 100%;
       aspect-ratio: 16/9;
@@ -44,7 +39,6 @@
       overflow: hidden;
       background: #000;
     }
-    
     video#player {
       width: 100%;
       height: 100%;
@@ -52,27 +46,6 @@
       background: #000;
       object-fit: cover;
     }
-    
-    /* Ads styling - can overflow but won't affect player */
-    .ad-container {
-      width: 100%;
-      overflow: hidden;
-      margin: 5px 0;
-    }
-    
-    .ad-box {
-      background: #111;
-      color: #fff;
-      padding: 8px;
-      border-radius: 8px;
-      min-height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    
-    /* Controls styling */
     .controls {
       position: absolute;
       left: 0;
@@ -85,7 +58,6 @@
       gap: 8px;
       z-index: 60;
     }
-    
     .btn-ico {
       background: transparent;
       border: 0;
@@ -94,17 +66,14 @@
       padding: 8px;
       border-radius: 6px;
     }
-    
     .seek-slider {
       width: 100%;
     }
-    
     .time {
       min-width: 60px;
       font-size: 14px;
       text-align: center;
     }
-    
     .quality-select {
       background: transparent;
       color: #fff;
@@ -113,8 +82,6 @@
       border-radius: 6px;
       font-size: 14px;
     }
-    
-    /* Loading animation */
     .loading-animation {
       position: absolute;
       top: 50%;
@@ -129,11 +96,9 @@
       z-index: 50;
       display: none;
     }
-    
     @keyframes spin {
       to { transform: translate(-50%, -50%) rotate(360deg); }
     }
-    
     .big-play {
       position: absolute;
       left: 50%;
@@ -142,7 +107,6 @@
       z-index: 55;
       pointer-events: auto;
     }
-    
     .big-play button {
       background: rgba(0,0,0,0.5);
       border: 1px solid rgba(255,255,255,0.08);
@@ -151,83 +115,50 @@
       border-radius: 10px;
       font-size: 20px;
     }
-    
     .player-wrap.hide-controls .controls {
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
     }
-    
-    /* Mobile adjustments */
     @media (max-width: 600px) {
       .controls {
         flex-direction: column-reverse;
         padding: 8px;
       }
-      
       .controls > div {
         width: 100%;
       }
-      
       .btn-ico {
         font-size: 18px;
         padding: 6px;
       }
-      
       .time {
         font-size: 12px;
         min-width: 50px;
       }
-      
       .quality-select {
         font-size: 12px;
         padding: 4px 6px;
         max-width: 60px;
       }
-      
       #volumeSlider {
         width: 60px;
       }
-      
       .d-flex {
         flex-wrap: wrap;
         gap: 4px !important;
       }
-      
       .d-flex > *:not(.seek-slider) {
         flex: 0 0 auto;
       }
-      
       .seek-slider {
         margin: 4px 0;
-      }
-      
-      .ad-box {
-        min-height: 50px;
       }
     }
   </style>
 </head>
-<script type='text/javascript' src='//staunchtownsegg.com/f7/bc/6b/f7bc6b128423106720db2ba226b22541.js'></script>
 <body>
-
 <div class="main-container">
-  <!-- Top Ad - Can overflow but won't affect player -->
-  <div class="ad-container">
-    <div class="ad-box"><script type="text/javascript">
-	atOptions = {
-		'key' : 'db78e49a3c97dc3562c3b48559ea4a28',
-		'format' : 'iframe',
-		'height' : 50,
-		'width' : 320,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//staunchtownsegg.com/db78e49a3c97dc3562c3b48559ea4a28/invoke.js"></script>
-    </div>
-  </div>
-
-  <!-- Player - Fixed size container -->
   <div class="player-container">
     <div class="player-wrap" id="playerWrap">
       <video id="player" playsinline webkit-playsinline muted></video>
@@ -248,21 +179,6 @@
           <button class="btn-ico" id="pipBtn">⧉</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Bottom Ad - Can overflow but won't affect player -->
-  <div class="ad-container">
-    <div class="ad-box"><script type="text/javascript">
-	atOptions = {
-		'key' : 'db78e49a3c97dc3562c3b48559ea4a28',
-		'format' : 'iframe',
-		'height' : 50,
-		'width' : 320,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//staunchtownsegg.com/db78e49a3c97dc3562c3b48559ea4a28/invoke.js"></script>
     </div>
   </div>
 </div>
@@ -305,7 +221,6 @@
   function initHls(url){
     if(!url) return;
     loadingAnimation.style.display = 'block';
-    
     if(Hls.isSupported()){
       const hls = new Hls({ maxBufferLength: 30 });
       hls.loadSource(url);
@@ -356,109 +271,6 @@
   player.volume = parseFloat(volumeSlider.value||1); updateMuteBtn(); bigPlay.style.display='block';
   initHls(streamUrl);
 })();
-</script>
-<!-- Anti-Adblock Popup -->
-<div class="adb" id="adb" style="display: none;">
-    <div class="adbs">
-        <h3>Adblock Detected</h3>
-        <p>Please disable your adblocker to continue browsing this site.</p>
-    </div>
-</div>
-
-<style>
-.adb {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    top: 0;
-    background: rgba(0, 0, 0, 0.85);
-    z-index: 99999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-}
-.adbs {
-    background: #fff;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
-    text-align: center;
-    max-width: 400px;
-    width: 90%;
-}
-.adbs h3 {
-    color: #d00;
-    font-size: 24px;
-    margin-bottom: 15px;
-}
-.adbs p {
-    font-size: 16px;
-    color: #333;
-}
-</style>
-
-<script>
-function showAdblockPopup() {
-    document.getElementById('adb').style.display = 'flex';
-}
-
-async function detectAdblock() {
-    let detected = false;
-
-    // 1. Bait DIV
-    const bait = document.createElement('div');
-    bait.className = 'ad adsbox ad-banner adsense ad-container sponsored';
-    bait.style.cssText = 'width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;';
-    document.body.appendChild(bait);
-
-    // 2. Bait Image
-    const img = document.createElement('img');
-    img.src = 'https://pagead2.googlesyndication.com/pagead/imgad?id=CAASFeDxyz'; // fake image ad
-    img.style.cssText = 'width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;';
-    img.onerror = () => { detected = true; };
-    document.body.appendChild(img);
-
-    // 3. Bait Iframe
-    const iframe = document.createElement('iframe');
-    iframe.src = 'https://googleads.g.doubleclick.net/pagead/html/r2023/sample-ad.html';
-    iframe.style.cssText = 'width:1px;height:1px;position:absolute;left:-9999px;top:-9999px;';
-    iframe.onerror = () => { detected = true; };
-    document.body.appendChild(iframe);
-
-    // 4. Google AdSense Script
-    const script = document.createElement('script');
-    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-    script.async = true;
-    script.onerror = () => { detected = true; };
-    document.head.appendChild(script);
-
-    // Give adblockers time to remove/hide things
-    await new Promise(resolve => setTimeout(resolve, 300));
-
-    if (
-        window.getComputedStyle(bait).display === 'none' ||
-        bait.offsetHeight === 0 ||
-        bait.offsetParent === null
-    ) {
-        detected = true;
-    }
-
-    // Cleanup
-    bait.remove();
-    img.remove();
-    iframe.remove();
-    script.remove();
-
-    return detected;
-}
-
-window.addEventListener('load', async () => {
-    const blocked = await detectAdblock();
-    if (blocked) {
-        showAdblockPopup();
-    }
-});
 </script>
 </body>
 </html>
